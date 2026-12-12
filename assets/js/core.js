@@ -157,6 +157,7 @@
     }
 
     var modalMountHandler = null;
+    var modalCloseHandler = null;
 
     function showModal(options) {
         options = options || {};
@@ -195,16 +196,20 @@
             options.onMount(dialog);
         }
         modalMountHandler = options.onMount || null;
+        modalCloseHandler = typeof options.onClose === 'function' ? options.onClose : null;
         return dialog;
     }
 
     function closeModal() {
         var root = document.getElementById('modalRoot');
         if (!root) return;
+        var closeHandler = modalCloseHandler;
         root.classList.remove('is-open');
         root.innerHTML = '';
         document.body.style.overflow = '';
         modalMountHandler = null;
+        modalCloseHandler = null;
+        if (closeHandler) closeHandler();
     }
 
     function confirmDialog(options) {
@@ -583,9 +588,10 @@
                 '<div class="receipt-foot">' + escapeHtml(store.receipt_footer || 'Terima kasih telah berkunjung!') + '</div>' +
             '</div>';
 
+        var closeLabel = options.closeLabel || 'Selesai';
         var footer =
             '<button type="button" class="btn btn-outline" data-receipt-print>' + ico('printer', 17) + ' Cetak Struk</button>' +
-            '<button type="button" class="btn btn-primary" data-receipt-close>' + ico('check', 17) + ' Selesai</button>';
+            '<button type="button" class="btn btn-primary" data-receipt-close>' + ico('check', 17) + ' ' + escapeHtml(closeLabel) + '</button>';
 
         var card = showModal({
             title: options.title || 'Struk Pembayaran',
@@ -593,6 +599,7 @@
             body: body,
             footer: footer,
             size: 'sm',
+            onClose: options.onClose,
             onMount: function (element) {
                 var printBtn = element.querySelector('[data-receipt-print]');
                 if (printBtn) {
@@ -604,7 +611,70 @@
                 if (closeBtn) {
                     closeBtn.addEventListener('click', function () {
                         closeModal();
-                        if (typeof options.onClose === 'function') options.onClose();
+                    });
+                }
+            }
+        });
+
+        return card;
+    }
+
+    function openOrderTicket(data, options) {
+        options = options || {};
+        var tx = data.transaction;
+        var store = data.store || {};
+        var totalQty = 0;
+        var itemsHtml = data.items.map(function (item) {
+            totalQty += Number(item.qty) || 0;
+            return '<div class="order-item">' +
+                '<span class="order-item-name">' + escapeHtml(item.product_name) + '</span>' +
+                '<span class="order-qty">' + (Number(item.qty) || 0) + '×</span>' +
+            '</div>';
+        }).join('');
+
+        var body =
+            '<div class="order-paper" id="orderPaper">' +
+                '<div class="order-head">' +
+                    '<span class="order-kicker">Struk Pesanan</span>' +
+                    '<div class="order-store">' + escapeHtml(store.name || 'Warung Taman Joni') + '</div>' +
+                    '<div class="order-invoice">' + escapeHtml(tx.invoice) + '</div>' +
+                '</div>' +
+                '<div class="order-meta">' +
+                    '<span>' + escapeHtml(formatDateTime(tx.created_at, true)) + '</span>' +
+                    '<span>Kasir: ' + escapeHtml(data.cashier || 'Kasir') + '</span>' +
+                '</div>' +
+                '<div class="order-items">' + itemsHtml + '</div>' +
+                '<div class="order-summary"><span>Total item</span><strong>' + totalQty + ' porsi</strong></div>' +
+                '<div class="order-note">Struk untuk dapur / karyawan. Harga tidak dicetak.</div>' +
+            '</div>';
+
+        var footer =
+            '<button type="button" class="btn btn-outline" data-order-skip>Tidak Perlu</button>' +
+            '<button type="button" class="btn btn-primary" data-order-print>' + ico('printer', 17) + ' Cetak Pesanan</button>';
+
+        var card = showModal({
+            title: options.title || 'Pesanan Baru',
+            subtitle: options.subtitle || ('Pesanan ' + escapeHtml(tx.invoice) + ' siap diproses karyawan.'),
+            body: body,
+            footer: footer,
+            size: 'sm',
+            onClose: options.onClose,
+            onMount: function (element) {
+                var printBtn = element.querySelector('[data-order-print]');
+                if (printBtn) {
+                    printBtn.addEventListener('click', function () {
+                        var win = window.open('print_order.php?id=' + encodeURIComponent(tx.id) + '&print=1', '_blank', 'width=420,height=680');
+                        if (!win) {
+                            toast('Jendela cetak diblokir. Izinkan pop-up lalu coba lagi.', 'error');
+                            return;
+                        }
+                        closeModal();
+                    });
+                }
+                var skipBtn = element.querySelector('[data-order-skip]');
+                if (skipBtn) {
+                    skipBtn.addEventListener('click', function () {
+                        closeModal();
                     });
                 }
             }
@@ -636,6 +706,7 @@
         confirmDialog: confirmDialog,
         setButtonLoading: setButtonLoading,
         drawSalesChart: drawSalesChart,
-        openReceipt: openReceipt
+        openReceipt: openReceipt,
+        openOrderTicket: openOrderTicket
     };
 })();

@@ -516,8 +516,13 @@
             loadProducts();
             W.openReceipt(receipt, {
                 success: true,
+                closeLabel: 'Lanjut',
                 onClose: function () {
-                    if (searchInput) searchInput.focus();
+                    W.openOrderTicket(receipt, {
+                        onClose: function () {
+                            if (searchInput) searchInput.focus();
+                        }
+                    });
                 }
             });
         }).catch(function (error) {

@@ -2877,6 +2877,116 @@
     flex: 1;
 }
 
+/* ------------------------------ Order Ticket ----------------------------- */
+.order-paper {
+    border: 1px dashed #dcc6a2;
+    border-radius: 10px;
+    background: #fffefb;
+    padding: 17px 17px 14px;
+    font-size: 10.5px;
+    color: #5c4739;
+}
+
+.order-head {
+    text-align: center;
+    padding-bottom: 11px;
+    border-bottom: 1px dashed #e4d3b7;
+}
+
+.order-kicker {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #7c2429;
+    color: #fff7e8;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.order-store {
+    margin-top: 7px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #4b2a24;
+}
+
+.order-invoice {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #69201f;
+}
+
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #e4d3b7;
+    font-size: 9px;
+    color: #826b59;
+}
+
+.order-items {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e4d3b7;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #ecdcc4;
+}
+
+.order-item:last-child {
+    border-bottom: 0;
+}
+
+.order-item-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #4e392d;
+}
+
+.order-qty {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7c2429;
+    white-space: nowrap;
+}
+
+.order-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 9px;
+    font-size: 10px;
+    color: #7c6553;
+}
+
+.order-summary strong {
+    color: #4e392d;
+    font-weight: 600;
+}
+
+.order-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #e4d3b7;
+    text-align: center;
+    font-size: 9px;
+    color: #9e8875;
+    line-height: 1.5;
+}
+
 /* ------------------------------- Utilities ------------------------------- */
 .spinner {
     display: inline-block;
