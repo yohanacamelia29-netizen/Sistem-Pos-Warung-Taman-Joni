@@ -28,7 +28,7 @@
     <?php elseif ($page === 'menu'): ?>
         <script src="assets/js/menu.js?v=1.5"></script>
     <?php elseif ($page === 'laporan'): ?>
-        <script src="assets/js/laporan.js?v=1.1"></script>
+        <script src="assets/js/laporan.js?v=1.2"></script>
     <?php elseif ($page === 'pengaturan'): ?>
         <script src="assets/js/pengaturan.js?v=1.0"></script>
     <?php endif; ?>

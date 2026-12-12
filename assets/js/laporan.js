@@ -37,7 +37,7 @@
     startInput.value = iso(firstDay);
     endInput.value = iso(today);
 
-    var rangeNames = { today: 'Hari Ini', week: 'Minggu Ini', month: 'Bulan Ini', custom: 'Rentang Tanggal' };
+    var rangeNames = { today: 'Hari Ini', week: 'Minggu Ini', month: 'Bulan Ini', all: 'Semua Riwayat', custom: 'Rentang Tanggal' };
 
     function filterParams() {
         return {
@@ -91,10 +91,14 @@
         var sub = document.getElementById('reportChartSub');
         if (state.range === 'custom') {
             sub.textContent = W.dateOnly(data.start) + ' – ' + W.dateOnly(data.end);
+        } else if (state.range === 'all') {
+            sub.textContent = 'Semua transaksi tersimpan · ' + W.dateOnly(data.start) + ' – ' + W.dateOnly(data.end);
         } else {
             sub.textContent = label + ' · ' + W.dateOnly(data.start) + ' – ' + W.dateOnly(data.end);
         }
-        document.getElementById('reportRangeLabel').textContent = 'Periode ' + W.dateOnly(data.start) + ' – ' + W.dateOnly(data.end);
+        document.getElementById('reportRangeLabel').textContent = state.range === 'all'
+            ? 'Semua riwayat transaksi tersimpan'
+            : 'Periode ' + W.dateOnly(data.start) + ' – ' + W.dateOnly(data.end);
         W.drawSalesChart(
             document.getElementById('reportChart'),
             document.getElementById('reportChartTooltip'),

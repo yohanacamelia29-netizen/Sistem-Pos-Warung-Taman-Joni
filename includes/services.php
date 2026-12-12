@@ -34,6 +34,43 @@ function range_summary($start, $end)
     );
 }
 
+/**
+ * Membuat cadangan database secara otomatis.
+ * - latest.sqlite selalu diperbarui setelah transaksi berhasil.
+ * - Satu snapshot harian disimpan per tanggal.
+ * - Snapshot lebih lama dari 365 hari dibersihkan.
+ */
+function backup_database_snapshot()
+{
+    try {
+        $dir = DATA_PATH . DIRECTORY_SEPARATOR . 'backups';
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            return;
+        }
+
+        $latest = $dir . DIRECTORY_SEPARATOR . 'latest.sqlite';
+        if (file_exists($latest) && !@unlink($latest)) {
+            return;
+        }
+
+        db()->exec('VACUUM INTO ' . db()->quote($latest));
+
+        $daily = $dir . DIRECTORY_SEPARATOR . 'warung_taman_joni-' . date('Y-m-d') . '.sqlite';
+        if (!file_exists($daily)) {
+            @copy($latest, $daily);
+        }
+
+        $cutoff = strtotime('-365 days');
+        foreach (glob($dir . DIRECTORY_SEPARATOR . 'warung_taman_joni-*.sqlite') as $file) {
+            if (filemtime($file) < $cutoff) {
+                @unlink($file);
+            }
+        }
+    } catch (Exception $e) {
+        error_log('Backup database gagal: ' . $e->getMessage());
+    }
+}
+
 function product_image_by_id($id)
 {
     if (!$id) {
@@ -421,6 +458,7 @@ function create_transaction($body)
         throw $e;
     }
 
+    backup_database_snapshot();
     return transaction_detail($txId);
 }
 
@@ -675,8 +713,7 @@ function report_chart($startDate, $endDate)
             $counts[] = isset($rows[$key]) ? (int) $rows[$key]['trx'] : 0;
             $cursor = strtotime('+1 day', $cursor);
         }
-    } else {
-        $buckets = array();
+    } elseif ($days <= 180) {
         $cursor = $startTs;
         while ($cursor <= $endTs) {
             $bucketStart = $cursor;
@@ -700,6 +737,32 @@ function report_chart($startDate, $endDate)
             $values[] = $sum;
             $counts[] = $count;
             $cursor = strtotime('+7 days', $bucketStart);
+        }
+    } else {
+        // Rentang panjang (misalnya "Semua Riwayat"): tampilkan per bulan.
+        $cursor = strtotime(date('Y-m-01', $startTs));
+        while ($cursor <= $endTs) {
+            $monthStart = $cursor;
+            $monthEnd = strtotime('last day of this month', $monthStart);
+            if ($monthEnd > $endTs) {
+                $monthEnd = $endTs;
+            }
+            $sum = 0;
+            $count = 0;
+            $scan = $monthStart;
+            while ($scan <= $monthEnd) {
+                $key = date('Y-m-d', $scan);
+                if (isset($rows[$key])) {
+                    $sum += (int) $rows[$key]['amount'];
+                    $count += (int) $rows[$key]['trx'];
+                }
+                $scan = strtotime('+1 day', $scan);
+            }
+            $labels[] = date('m/Y', $monthStart);
+            $dates[] = date('Y-m-d', $monthStart);
+            $values[] = $sum;
+            $counts[] = $count;
+            $cursor = strtotime('first day of next month', $monthStart);
         }
     }
 

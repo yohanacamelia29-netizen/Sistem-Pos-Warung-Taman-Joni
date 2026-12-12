@@ -158,7 +158,8 @@ function normalize_date_range($range, $start = '', $end = '')
             $endDate = $today;
             break;
         case 'all':
-            $startDate = '2000-01-01';
+            $first = db()->query('SELECT MIN(created_at) FROM transactions')->fetchColumn();
+            $startDate = $first ? substr($first, 0, 10) : $today;
             $endDate = $today;
             break;
         case 'today':

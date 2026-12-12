@@ -2,7 +2,7 @@
 <div class="page-head">
     <div>
         <h1>Laporan Penjualan</h1>
-        <p class="page-sub">Pantau performa penjualan dan unduh laporan kapan saja.</p>
+        <p class="page-sub">Pantau penjualan harian, mingguan, dan bulanan. Riwayat transaksi tersimpan otomatis.</p>
     </div>
     <div class="page-actions">
         <div class="select-wrap">
@@ -11,6 +11,7 @@
                 <option value="today">Hari Ini</option>
                 <option value="week">Minggu Ini</option>
                 <option value="month">Bulan Ini</option>
+                <option value="all">Semua Riwayat</option>
                 <option value="custom">Rentang Tanggal</option>
             </select>
             <?= icon_svg('chevron-down', 'select-arrow', 15) ?>
