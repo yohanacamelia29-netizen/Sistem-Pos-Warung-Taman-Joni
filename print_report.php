@@ -195,7 +195,7 @@ $logo = settings_logo_url();
         <div class="actions">
             <button type="button" class="btn btn-outline" onclick="window.close()">Tutup</button>
             <button type="button" class="btn btn-primary" onclick="window.print()">Cetak</button>
-            <button type="button" class="btn btn-outline" data-pdf-url="<?= e($pdfUrl) ?>" onclick="window.location.href = this.dataset.pdfUrl">Simpan PDF</button>
+            <button type="button" class="btn btn-outline" data-pdf-url="<?= e($pdfUrl) ?>" onclick="downloadReportPdf(this)">Simpan PDF</button>
         </div>
     </div>
 
@@ -260,6 +260,44 @@ $logo = settings_logo_url();
     </div>
 
     <script>
+        function downloadReportPdf(button) {
+            var url = button.dataset.pdfUrl;
+            if (!url || button.disabled) return;
+
+            var originalText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'Menyiapkan PDF...';
+
+            fetch(url, { credentials: 'same-origin' }).then(function (response) {
+                var type = response.headers.get('Content-Type') || '';
+                if (!response.ok || type.indexOf('application/pdf') === -1) {
+                    throw new Error('PDF tidak tersedia.');
+                }
+
+                var disposition = response.headers.get('Content-Disposition') || '';
+                var match = /filename=\"?([^\";]+)\"?/.exec(disposition);
+                var filename = match ? match[1] : 'laporan-penjualan.pdf';
+
+                return response.blob().then(function (blob) {
+                    var objectUrl = URL.createObjectURL(blob);
+                    var link = document.createElement('a');
+                    link.href = objectUrl;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(function () {
+                        URL.revokeObjectURL(objectUrl);
+                    }, 1500);
+                });
+            }).catch(function () {
+                window.location.href = url;
+            }).finally(function () {
+                button.disabled = false;
+                button.textContent = originalText;
+            });
+        }
+
         if (new URLSearchParams(window.location.search).get('print') === '1') {
             window.addEventListener('load', function () {
                 setTimeout(function () {
