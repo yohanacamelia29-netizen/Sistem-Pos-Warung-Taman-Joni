@@ -12,7 +12,6 @@ $start = $startDate . ' 00:00:00';
 $end = $endDate . ' 23:59:59';
 
 $summary = range_summary($start, $end);
-$chart = report_chart($startDate, $endDate);
 
 $stmt = db()->prepare("
     SELECT t.invoice, t.created_at, t.subtotal, t.tax, t.total, t.method, u.name AS cashier,
@@ -35,7 +34,6 @@ $rangeLabels = array(
 );
 $rangeLabel = isset($rangeLabels[$range]) ? $rangeLabels[$range] : 'Periode Laporan';
 $logo = settings_logo_url();
-$maxChart = $chart['values'] ? max($chart['values']) : 0;
 ?><!DOCTYPE html>
 <html lang="id">
 <head>
@@ -123,21 +121,6 @@ $maxChart = $chart['values'] ? max($chart['values']) : 0;
             color: #594134;
         }
         .section-title small { font-size: 8.5px; color: #a18a76; font-weight: 400; }
-        .chart {
-            display: flex;
-            align-items: flex-end;
-            gap: 4px;
-            height: 120px;
-            padding: 10px 8px 0;
-            border: 1px solid #ecd9b7;
-            border-radius: 9px;
-            background: repeating-linear-gradient(to top, transparent 0, transparent 29px, #f2e6d3 30px);
-            overflow: hidden;
-        }
-        .chart-col { flex: 1; min-width: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; }
-        .chart-bar { width: 100%; max-width: 22px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #9a363c, #7c2429); min-height: 2px; }
-        .chart-label { font-size: 6.5px; color: #a18a76; white-space: nowrap; }
-        .chart-caption { margin-top: 5px; font-size: 8px; color: #a18a76; text-align: right; }
         table { width: 100%; border-collapse: collapse; }
         th {
             padding: 7px 7px;
@@ -225,24 +208,6 @@ $maxChart = $chart['values'] ? max($chart['values']) : 0;
                 <div class="printed">Dicetak <?= date('d/m/Y H:i') ?> WIB</div>
             </div>
         </div>
-
-        <div class="section-title">Grafik Penjualan <small>Total <?= rupiah(array_sum($chart['values'])) ?></small></div>
-        <div class="chart">
-            <?php if ($chart['values']): ?>
-                <?php foreach ($chart['values'] as $i => $value): ?>
-                    <?php
-                    $height = $maxChart > 0 ? max(1, round(($value / $maxChart) * 100)) : 2;
-                    $barHeight = max(2, round($height * 0.88));
-                    $showLabel = count($chart['values']) <= 16 || $i % 3 === 0 || $i === count($chart['values']) - 1;
-                    ?>
-                    <div class="chart-col" title="<?= e($chart['labels'][$i]) ?>: <?= rupiah($value) ?>">
-                        <div class="chart-bar" style="height: <?= $barHeight ?>%"></div>
-                        <?php if ($showLabel): ?><span class="chart-label"><?= e($chart['labels'][$i]) ?></span><?php endif; ?>
-                    </div>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </div>
-        <div class="chart-caption">Skala maksimum <?= rupiah($maxChart) ?></div>
 
         <div class="section-title">Riwayat Transaksi <small><?= number_format(count($transactions), 0, ',', '.') ?> transaksi</small></div>
         <table>
