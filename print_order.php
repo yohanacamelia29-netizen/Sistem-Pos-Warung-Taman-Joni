@@ -75,13 +75,13 @@ foreach ($data['items'] as $item) {
         .kicker {
             display: inline-block;
             margin-top: 7px;
-            padding: 4px 13px;
+            padding: 6px 18px;
             border-radius: 999px;
             background: #7c2429;
             color: #fff7e8;
-            font-size: 9.5px;
+            font-size: 12px;
             font-weight: 600;
-            letter-spacing: 1.1px;
+            letter-spacing: 1.3px;
         }
         .invoice {
             margin-top: 4px;
