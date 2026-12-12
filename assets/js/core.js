@@ -565,8 +565,6 @@
                 '<div class="receipt-brand">' +
                     '<img src="' + escapeHtml(logo) + '" alt="Logo">' +
                     '<div class="receipt-store-name">' + escapeHtml(store.name || 'Warung Taman Joni') + '</div>' +
-                    (store.address ? '<div class="receipt-store-meta">' + escapeHtml(store.address) + '</div>' : '') +
-                    (store.phone ? '<div class="receipt-store-meta">Telp. ' + escapeHtml(store.phone) + '</div>' : '') +
                 '</div>' +
                 '<div class="receipt-meta">' +
                     '<div class="receipt-meta-row"><span>No. Transaksi</span><strong>' + escapeHtml(tx.invoice) + '</strong></div>' +

@@ -104,8 +104,6 @@ $store = $data['store'];
             <div class="brand">
                 <img src="<?= e($store['logo']) ?>" alt="Logo">
                 <div class="store-name"><?= e($store['name']) ?></div>
-                <?php if ($store['address']): ?><div class="store-meta"><?= e($store['address']) ?></div><?php endif; ?>
-                <?php if ($store['phone']): ?><div class="store-meta">Telp. <?= e($store['phone']) ?></div><?php endif; ?>
             </div>
             <div class="meta">
                 <div class="meta-row"><span>No. Transaksi</span><strong><?= e($tx['invoice']) ?></strong></div>

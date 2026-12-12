@@ -22,7 +22,7 @@
             ), JSON_UNESCAPED_UNICODE) ?>
         };
     </script>
-    <script src="assets/js/core.js?v=1.0"></script>
+    <script src="assets/js/core.js?v=1.1"></script>
     <?php if ($page === 'kasir'): ?>
         <script src="assets/js/kasir.js?v=1.9"></script>
     <?php elseif ($page === 'menu'): ?>
