@@ -2977,16 +2977,6 @@
     font-weight: 600;
 }
 
-.order-note {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed #e4d3b7;
-    text-align: center;
-    font-size: 9px;
-    color: #9e8875;
-    line-height: 1.5;
-}
-
 /* ------------------------------- Utilities ------------------------------- */
 .spinner {
     display: inline-block;

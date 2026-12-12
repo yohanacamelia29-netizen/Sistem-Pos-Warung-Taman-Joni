@@ -645,7 +645,6 @@
                 '</div>' +
                 '<div class="order-items">' + itemsHtml + '</div>' +
                 '<div class="order-summary"><span>Total item</span><strong>' + totalQty + ' porsi</strong></div>' +
-                '<div class="order-note">Struk untuk dapur / karyawan. Harga tidak dicetak.</div>' +
             '</div>';
 
         var footer =
@@ -654,7 +653,6 @@
 
         var card = showModal({
             title: options.title || 'Pesanan Baru',
-            subtitle: options.subtitle || ('Pesanan ' + escapeHtml(tx.invoice) + ' siap diproses karyawan.'),
             body: body,
             footer: footer,
             size: 'sm',
