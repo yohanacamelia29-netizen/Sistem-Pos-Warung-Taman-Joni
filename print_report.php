@@ -113,20 +113,6 @@ $maxChart = $chart['values'] ? max($chart['values']) : 0;
             font-weight: 500;
         }
         .report-title .printed { margin-top: 5px; font-size: 8.5px; color: #a18a76; }
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin: 18px 0;
-        }
-        .summary-card {
-            border: 1px solid #ecd9b7;
-            border-radius: 9px;
-            background: #fffbf3;
-            padding: 11px 12px;
-        }
-        .summary-card span { display: block; font-size: 8.5px; color: #9a8370; }
-        .summary-card strong { display: block; margin-top: 3px; font-size: 15px; color: #6c2225; letter-spacing: -0.2px; }
         .section-title {
             display: flex;
             align-items: center;
@@ -208,7 +194,6 @@ $maxChart = $chart['values'] ? max($chart['values']) : 0;
             .report { padding: 18px 15px; }
             .head { flex-direction: column; }
             .report-title { text-align: left; }
-            .summary { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -239,13 +224,6 @@ $maxChart = $chart['values'] ? max($chart['values']) : 0;
                 <span class="range"><?= e($rangeLabel) ?> &middot; <?= date('d/m/Y', strtotime($startDate)) ?> – <?= date('d/m/Y', strtotime($endDate)) ?></span>
                 <div class="printed">Dicetak <?= date('d/m/Y H:i') ?> WIB</div>
             </div>
-        </div>
-
-        <div class="summary">
-            <div class="summary-card"><span>Total Pendapatan</span><strong><?= rupiah($summary['total_sales']) ?></strong></div>
-            <div class="summary-card"><span>Total Transaksi</span><strong><?= number_format($summary['transaction_count'], 0, ',', '.') ?></strong></div>
-            <div class="summary-card"><span>Produk Terjual</span><strong><?= number_format($summary['products_sold'], 0, ',', '.') ?> porsi</strong></div>
-            <div class="summary-card"><span>Rata-rata Transaksi</span><strong><?= rupiah($summary['average']) ?></strong></div>
         </div>
 
         <div class="section-title">Grafik Penjualan <small>Total <?= rupiah(array_sum($chart['values'])) ?></small></div>
