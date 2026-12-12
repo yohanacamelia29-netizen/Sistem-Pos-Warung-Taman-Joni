@@ -153,7 +153,7 @@ $logo = settings_logo_url();
         .footer {
             display: flex;
             align-items: flex-end;
-            justify-content: space-between;
+            justify-content: flex-end;
             gap: 24px;
             margin-top: 24px;
             padding-top: 12px;
@@ -242,10 +242,6 @@ $logo = settings_logo_url();
         </table>
 
         <div class="footer">
-            <div>
-                Laporan ini dihasilkan secara otomatis oleh sistem kasir <?= e($settings['store_name']) ?>.<br>
-                <?= e($settings['address']) ?>
-            </div>
             <div class="signature">
                 <div class="signature-line">Penanggung Jawab</div>
             </div>
