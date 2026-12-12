@@ -270,7 +270,7 @@ $logo = settings_logo_url();
 
             fetch(url, { credentials: 'same-origin' }).then(function (response) {
                 var type = response.headers.get('Content-Type') || '';
-                if (!response.ok || type.indexOf('application/pdf') === -1) {
+                if (!response.ok || (type.indexOf('application/pdf') === -1 && type.indexOf('application/octet-stream') === -1)) {
                     throw new Error('PDF tidak tersedia.');
                 }
 

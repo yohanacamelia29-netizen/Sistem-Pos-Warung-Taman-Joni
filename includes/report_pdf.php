@@ -350,9 +350,11 @@ function send_report_pdf($transactions, $summary, $settings, $startDate, $endDat
     $pdf = $generator->build();
     $filename = 'laporan-penjualan-' . $startDate . '_' . $endDate . '.pdf';
 
-    header('Content-Type: application/pdf');
+    // application/octet-stream memaksa browser menyimpan file, bukan membuka PDF di tab.
+    header('Content-Type: application/octet-stream');
     header('Content-Disposition: attachment; filename="' . $filename . '"');
     header('Content-Length: ' . strlen($pdf));
+    header('X-Content-Type-Options: nosniff');
     header('Cache-Control: no-store, no-cache, must-revalidate');
     header('Pragma: no-cache');
     echo $pdf;
