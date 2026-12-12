@@ -33,6 +33,16 @@ $rangeLabels = array(
     'all' => 'Semua Periode',
 );
 $rangeLabel = isset($rangeLabels[$range]) ? $rangeLabels[$range] : 'Periode Laporan';
+
+if (isset($_GET['format']) && $_GET['format'] === 'pdf') {
+    require_once __DIR__ . '/includes/report_pdf.php';
+    send_report_pdf($transactions, $summary, $settings, $startDate, $endDate, $rangeLabel);
+}
+
+$pdfParams = $_GET;
+unset($pdfParams['print'], $pdfParams['format']);
+$pdfParams['format'] = 'pdf';
+$pdfUrl = 'print_report.php?' . http_build_query($pdfParams);
 $logo = settings_logo_url();
 ?><!DOCTYPE html>
 <html lang="id">
@@ -184,7 +194,8 @@ $logo = settings_logo_url();
         <span>Pratinjau laporan penjualan &middot; <?= e($startDate) ?> s/d <?= e($endDate) ?></span>
         <div class="actions">
             <button type="button" class="btn btn-outline" onclick="window.close()">Tutup</button>
-            <button type="button" class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">Cetak</button>
+            <button type="button" class="btn btn-outline" data-pdf-url="<?= e($pdfUrl) ?>" onclick="window.location.href = this.dataset.pdfUrl">Simpan PDF</button>
         </div>
     </div>
 
