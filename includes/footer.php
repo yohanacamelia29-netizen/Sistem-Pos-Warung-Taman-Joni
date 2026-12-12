@@ -24,7 +24,7 @@
     </script>
     <script src="assets/js/core.js?v=1.6"></script>
     <?php if ($page === 'kasir'): ?>
-        <script src="assets/js/kasir.js?v=1.12"></script>
+        <script src="assets/js/kasir.js?v=1.13"></script>
     <?php elseif ($page === 'menu'): ?>
         <script src="assets/js/menu.js?v=1.5"></script>
     <?php elseif ($page === 'laporan'): ?>

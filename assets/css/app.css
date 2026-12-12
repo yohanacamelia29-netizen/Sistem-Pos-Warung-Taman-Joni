@@ -2383,8 +2383,7 @@
     color: #9b8877;
 }
 
-.field-hint,
-.note-hint {
+.field-hint {
     margin-top: 4px;
     font-size: 9.5px;
     color: #a28b77;
