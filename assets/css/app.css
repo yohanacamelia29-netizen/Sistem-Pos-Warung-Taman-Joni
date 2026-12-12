@@ -2858,14 +2858,6 @@
     margin-left: 4px;
 }
 
-.receipt-item-note {
-    display: block;
-    margin-top: 1px;
-    font-size: 8.5px;
-    font-style: italic;
-    color: #8a6345;
-}
-
 .receipt-item-total {
     font-weight: 500;
     white-space: nowrap;

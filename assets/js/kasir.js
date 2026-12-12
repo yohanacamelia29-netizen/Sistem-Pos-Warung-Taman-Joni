@@ -292,7 +292,7 @@
                 '<div class="form-field">' +
                     '<label for="itemNoteInput">Catatan untuk dapur / karyawan</label>' +
                     '<textarea id="itemNoteInput" rows="3" maxlength="120" placeholder="Contoh: pedas, tanpa bawang, es sedikit...">' + W.escapeHtml(currentNote) + '</textarea>' +
-                    '<div class="note-hint">Catatan ini akan muncul di struk pembayaran dan New Order.</div>' +
+                    '<div class="note-hint">Catatan ini hanya akan muncul di struk New Order.</div>' +
                 '</div>',
             footer:
                 '<button type="button" class="btn btn-outline" data-modal-close>Batal</button>' +

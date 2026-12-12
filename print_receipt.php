@@ -76,7 +76,6 @@ $store = $data['store'];
         .item { display: flex; justify-content: space-between; gap: 8px; font-size: 9.8px; padding: 2px 0; }
         .item-name { flex: 1; }
         .item-qty { color: #9a8370; }
-        .item-note { display: block; margin-top: 1px; font-size: 8.5px; font-style: italic; color: #8a6345; }
         .totals { padding: 7px 0 2px; }
         .row { display: flex; justify-content: space-between; font-size: 10px; padding: 2px 0; color: #7d6655; }
         .row.grand { margin-top: 4px; padding-top: 6px; border-top: 1px solid #d8bf98; font-size: 13px; color: #6c1c21; font-weight: 600; }
@@ -115,9 +114,7 @@ $store = $data['store'];
             <div class="items">
                 <?php foreach ($data['items'] as $item): ?>
                     <div class="item">
-                        <span class="item-name"><?= e($item['product_name']) ?> <span class="item-qty">× <?= (int) $item['qty'] ?></span>
-                            <?php if (!empty($item['note'])): ?><span class="item-note">Catatan: <?= e($item['note']) ?></span><?php endif; ?>
-                        </span>
+                        <span class="item-name"><?= e($item['product_name']) ?> <span class="item-qty">× <?= (int) $item['qty'] ?></span></span>
                         <span>Rp<?= number_format($item['subtotal'], 0, ',', '.') ?></span>
                     </div>
                 <?php endforeach; ?>
