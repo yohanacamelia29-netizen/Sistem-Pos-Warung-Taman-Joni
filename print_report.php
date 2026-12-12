@@ -90,7 +90,6 @@ $logo = settings_logo_url();
         .brand img { width: 58px; height: 58px; object-fit: contain; }
         .brand-name { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; color: #702126; letter-spacing: 0.5px; }
         .brand-tag { font-size: 9px; color: #9b8370; margin-top: 2px; }
-        .brand-address { font-size: 9px; color: #8e7663; margin-top: 3px; line-height: 1.5; }
         .report-title { text-align: right; }
         .report-title h1 {
             margin: 0;
@@ -196,10 +195,6 @@ $logo = settings_logo_url();
                 <div>
                     <div class="brand-name"><?= e($settings['store_name']) ?></div>
                     <?php if ($settings['tagline']): ?><div class="brand-tag"><?= e($settings['tagline']) ?></div><?php endif; ?>
-                    <div class="brand-address">
-                        <?= e($settings['address']) ?><br>
-                        <?php if ($settings['phone']): ?>Telp. <?= e($settings['phone']) ?><?php endif; ?>
-                    </div>
                 </div>
             </div>
             <div class="report-title">
