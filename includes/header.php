@@ -23,7 +23,7 @@ $navItems = array(
     <link rel="icon" type="image/png" href="assets/img/logo-mark-chef-maroon.png">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="assets/css/base.css?v=1.0">
-    <link rel="stylesheet" href="assets/css/app.css?v=2.3">
+    <link rel="stylesheet" href="assets/css/app.css?v=2.4">
 </head>
 <body data-page="<?= e($page) ?>" class="app-body">
     <div class="app-shell">
