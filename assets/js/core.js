@@ -635,7 +635,7 @@
         var body =
             '<div class="order-paper" id="orderPaper">' +
                 '<div class="order-head">' +
-                    '<span class="order-kicker">Struk Pesanan</span>' +
+                    '<span class="order-kicker">New Order</span>' +
                     '<div class="order-store">' + escapeHtml(store.name || 'Warung Taman Joni') + '</div>' +
                     '<div class="order-invoice">' + escapeHtml(tx.invoice) + '</div>' +
                 '</div>' +

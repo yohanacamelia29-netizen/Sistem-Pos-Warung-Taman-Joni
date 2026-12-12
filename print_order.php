@@ -82,7 +82,6 @@ foreach ($data['items'] as $item) {
             font-size: 8.5px;
             font-weight: 600;
             letter-spacing: 1.1px;
-            text-transform: uppercase;
         }
         .invoice {
             margin-top: 4px;
@@ -124,7 +123,7 @@ foreach ($data['items'] as $item) {
             <div class="brand">
                 <img src="<?= e($store['logo']) ?>" alt="Logo">
                 <div class="store-name"><?= e($store['name']) ?></div>
-                <div class="kicker">Struk Pesanan</div>
+                <div class="kicker">New Order</div>
                 <div class="invoice"><?= e($tx['invoice']) ?></div>
             </div>
             <div class="meta">
