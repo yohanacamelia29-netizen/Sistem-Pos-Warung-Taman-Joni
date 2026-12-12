@@ -365,6 +365,19 @@ function delete_product($id)
 /*  Transaksi                                                          */
 /* ------------------------------------------------------------------ */
 
+function normalize_item_note($value)
+{
+    $note = trim((string) $value);
+    if ($note === '') {
+        return '';
+    }
+    $note = preg_replace('/\s+/', ' ', $note);
+    if (function_exists('mb_substr')) {
+        return mb_substr($note, 0, 120, 'UTF-8');
+    }
+    return substr($note, 0, 120);
+}
+
 function create_transaction($body)
 {
     $items = isset($body['items']) ? $body['items'] : array();
@@ -389,9 +402,13 @@ function create_transaction($body)
             continue;
         }
         if (!isset($normalized[$pid])) {
-            $normalized[$pid] = 0;
+            $normalized[$pid] = array('qty' => 0, 'note' => '');
         }
-        $normalized[$pid] += $qty;
+        $normalized[$pid]['qty'] += $qty;
+        $itemNote = normalize_item_note(isset($item['note']) ? $item['note'] : '');
+        if ($itemNote !== '') {
+            $normalized[$pid]['note'] = $itemNote;
+        }
     }
     if (!$normalized) {
         throw new Exception('Item pesanan tidak valid.');
@@ -399,7 +416,8 @@ function create_transaction($body)
 
     $subtotal = 0;
     $lines = array();
-    foreach ($normalized as $pid => $qty) {
+    foreach ($normalized as $pid => $entry) {
+        $qty = (int) $entry['qty'];
         $stmt = db()->prepare('SELECT * FROM products WHERE id = ?');
         $stmt->execute(array($pid));
         $product = $stmt->fetch();
@@ -414,7 +432,7 @@ function create_transaction($body)
         }
         $lineTotal = (int) $product['price'] * $qty;
         $subtotal += $lineTotal;
-        $lines[] = array('product' => $product, 'qty' => $qty, 'subtotal' => $lineTotal);
+        $lines[] = array('product' => $product, 'qty' => $qty, 'subtotal' => $lineTotal, 'note' => $entry['note']);
     }
 
     $tax = (int) round($subtotal * $taxPercent / 100);
@@ -440,10 +458,10 @@ function create_transaction($body)
         $stmt->execute(array($invoice, $userId, $subtotal, $tax, $total, $paid, $change, $method, $note, $createdAt));
         $txId = (int) db()->lastInsertId();
 
-        $itemStmt = db()->prepare('INSERT INTO transaction_items (transaction_id, product_id, product_name, price, qty, subtotal) VALUES (?, ?, ?, ?, ?, ?)');
+        $itemStmt = db()->prepare('INSERT INTO transaction_items (transaction_id, product_id, product_name, price, qty, subtotal, note) VALUES (?, ?, ?, ?, ?, ?, ?)');
         $stockStmt = db()->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');
         foreach ($lines as $line) {
-            $itemStmt->execute(array($txId, $line['product']['id'], $line['product']['name'], $line['product']['price'], $line['qty'], $line['subtotal']));
+            $itemStmt->execute(array($txId, $line['product']['id'], $line['product']['name'], $line['product']['price'], $line['qty'], $line['subtotal'], $line['note']));
             if ($trackStock) {
                 $stockStmt->execute(array($line['qty'], $line['product']['id']));
             }

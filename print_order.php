@@ -94,7 +94,9 @@ foreach ($data['items'] as $item) {
         .meta-row strong { font-weight: 500; color: #4d372b; }
         .items { padding: 8px 0; border-bottom: 1px dashed #cfb48c; }
         .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; }
-        .item-name { flex: 1; font-size: 11px; font-weight: 500; color: #4d372b; }
+        .item-info { flex: 1; min-width: 0; }
+        .item-name { display: block; font-size: 11px; font-weight: 500; color: #4d372b; }
+        .item-note { display: block; margin-top: 2px; font-size: 9px; font-style: italic; color: #8a6345; }
         .item-qty { flex-shrink: 0; font-size: 13px; font-weight: 700; color: #7c2429; }
         .summary { display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; font-size: 10px; color: #7d6655; }
         .summary strong { color: #4d372b; }
@@ -133,7 +135,10 @@ foreach ($data['items'] as $item) {
             <div class="items">
                 <?php foreach ($data['items'] as $item): ?>
                     <div class="item">
-                        <span class="item-name"><?= e($item['product_name']) ?></span>
+                        <span class="item-info">
+                            <span class="item-name"><?= e($item['product_name']) ?></span>
+                            <?php if (!empty($item['note'])): ?><span class="item-note">Catatan: <?= e($item['note']) ?></span><?php endif; ?>
+                        </span>
                         <span class="item-qty"><?= (int) $item['qty'] ?>×</span>
                     </div>
                 <?php endforeach; ?>

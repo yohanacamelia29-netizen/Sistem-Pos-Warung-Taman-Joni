@@ -250,7 +250,7 @@
             W.toast('Stok ' + product.name + ' hanya tersisa ' + product.stock + '.', 'error');
             return;
         }
-        state.cart[id] = { product: product, qty: currentQty + 1 };
+        state.cart[id] = { product: product, qty: currentQty + 1, note: existing ? (existing.note || '') : '' };
         updateCart();
         renderProducts();
     }
@@ -279,6 +279,50 @@
         renderProducts();
     }
 
+    function openItemNote(id) {
+        var item = state.cart[id];
+        if (!item) return;
+        var currentNote = item.note || '';
+
+        W.showModal({
+            title: 'Catatan Pesanan',
+            subtitle: W.escapeHtml(item.product.name),
+            size: 'sm',
+            body:
+                '<div class="form-field">' +
+                    '<label for="itemNoteInput">Catatan untuk dapur / karyawan</label>' +
+                    '<textarea id="itemNoteInput" rows="3" maxlength="120" placeholder="Contoh: pedas, tanpa bawang, es sedikit...">' + W.escapeHtml(currentNote) + '</textarea>' +
+                    '<div class="note-hint">Catatan ini akan muncul di struk pembayaran dan New Order.</div>' +
+                '</div>',
+            footer:
+                '<button type="button" class="btn btn-outline" data-modal-close>Batal</button>' +
+                '<button type="button" class="btn btn-primary" data-note-save>' + W.ico('check', 17) + ' Simpan Catatan</button>',
+            onMount: function (element) {
+                var input = element.querySelector('#itemNoteInput');
+                var saveBtn = element.querySelector('[data-note-save]');
+                if (input) {
+                    setTimeout(function () {
+                        input.focus();
+                        input.select();
+                    }, 40);
+                }
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', function () {
+                        var note = input ? input.value.replace(/\s+/g, ' ').trim() : '';
+                        if (note) {
+                            item.note = note;
+                        } else {
+                            delete item.note;
+                        }
+                        W.closeModal();
+                        updateCart();
+                        W.toast(note ? 'Catatan pesanan disimpan.' : 'Catatan pesanan dihapus.', note ? 'success' : 'info');
+                    });
+                }
+            }
+        });
+    }
+
     function cartTotals() {
         var subtotal = 0;
         Object.keys(state.cart).forEach(function (id) {
@@ -302,12 +346,14 @@
                 '<div class="cart-item-info">' +
                     '<div class="cart-item-name">' + W.escapeHtml(p.name) + '</div>' +
                     '<div class="cart-item-price">' + W.formatRupiah(p.price) + '</div>' +
+                    (item.note ? '<div class="cart-item-note" title="' + W.escapeHtml(item.note) + '">Catatan: ' + W.escapeHtml(item.note) + '</div>' : '') +
                 '</div>' +
                 '<div class="qty-stepper">' +
                     '<button type="button" class="qty-btn" data-qty-action="dec" aria-label="Kurangi jumlah">' + W.ico('minus', 12) + '</button>' +
                     '<span class="qty-value">' + item.qty + '</span>' +
                     '<button type="button" class="qty-btn" data-qty-action="inc" aria-label="Tambah jumlah">' + W.ico('plus', 12) + '</button>' +
                 '</div>' +
+                '<button type="button" class="cart-note' + (item.note ? ' has-note' : '') + '" data-note-action="edit" aria-label="Catatan item" title="' + (item.note ? 'Ubah catatan' : 'Tambah catatan') + '">' + W.ico('edit', 14) + '</button>' +
                 '<button type="button" class="cart-remove" data-qty-action="remove" aria-label="Hapus item">' + W.ico('trash', 14) + '</button>' +
             '</div>';
         }).join('');
@@ -423,11 +469,17 @@
     }, 180));
 
     cartItems.addEventListener('click', function (event) {
-        var button = event.target.closest('[data-qty-action]');
-        if (!button) return;
         var row = event.target.closest('[data-cart-id]');
         if (!row) return;
         var id = row.dataset.cartId;
+
+        if (event.target.closest('[data-note-action]')) {
+            openItemNote(id);
+            return;
+        }
+
+        var button = event.target.closest('[data-qty-action]');
+        if (!button) return;
         var action = button.dataset.qtyAction;
         if (action === 'inc') changeQty(id, 1);
         else if (action === 'dec') changeQty(id, -1);
@@ -499,7 +551,7 @@
             return;
         }
         var items = Object.keys(state.cart).map(function (id) {
-            return { id: Number(id), qty: state.cart[id].qty };
+            return { id: Number(id), qty: state.cart[id].qty, note: state.cart[id].note || '' };
         });
 
         state.submitting = true;

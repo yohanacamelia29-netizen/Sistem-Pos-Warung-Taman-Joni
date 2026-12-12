@@ -84,6 +84,7 @@ function create_schema(PDO $pdo)
             price INTEGER NOT NULL,
             qty INTEGER NOT NULL,
             subtotal INTEGER NOT NULL,
+            note TEXT,
             FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE
         );
 
@@ -113,6 +114,9 @@ function create_schema(PDO $pdo)
     }
     if (!table_has_column($pdo, 'products', 'subcategory')) {
         $pdo->exec("ALTER TABLE products ADD COLUMN subcategory TEXT NOT NULL DEFAULT ''");
+    }
+    if (!table_has_column($pdo, 'transaction_items', 'note')) {
+        $pdo->exec("ALTER TABLE transaction_items ADD COLUMN note TEXT");
     }
 }
 

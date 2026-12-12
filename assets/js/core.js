@@ -556,7 +556,9 @@
         var logo = store.logo || 'assets/img/logo-mark-chef-maroon.png';
         var itemsHtml = data.items.map(function (item) {
             return '<div class="receipt-item">' +
-                '<span class="receipt-item-name">' + escapeHtml(item.product_name) + '<span class="receipt-item-qty">× ' + item.qty + '</span></span>' +
+                '<span class="receipt-item-name">' + escapeHtml(item.product_name) + '<span class="receipt-item-qty">× ' + item.qty + '</span>' +
+                    (item.note ? '<span class="receipt-item-note">Catatan: ' + escapeHtml(item.note) + '</span>' : '') +
+                '</span>' +
                 '<span class="receipt-item-total">Rp' + formatNumber(item.subtotal) + '</span>' +
             '</div>';
         }).join('');
@@ -627,7 +629,10 @@
         var itemsHtml = data.items.map(function (item) {
             totalQty += Number(item.qty) || 0;
             return '<div class="order-item">' +
-                '<span class="order-item-name">' + escapeHtml(item.product_name) + '</span>' +
+                '<span class="order-item-info">' +
+                    '<span class="order-item-name">' + escapeHtml(item.product_name) + '</span>' +
+                    (item.note ? '<span class="order-item-note">Catatan: ' + escapeHtml(item.note) + '</span>' : '') +
+                '</span>' +
                 '<span class="order-qty">' + (Number(item.qty) || 0) + '×</span>' +
             '</div>';
         }).join('');
