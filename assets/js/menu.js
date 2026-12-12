@@ -246,16 +246,6 @@
         }).join('');
     }
 
-    function subcategorySuggestions(categoryId) {
-        var category = state.categories.find(function (item) {
-            return String(item.id) === String(categoryId);
-        });
-        var subs = category && category.subcategories ? category.subcategories : [];
-        return subs.map(function (sub) {
-            return '<option value="' + W.escapeHtml(sub.name) + '"></option>';
-        }).join('');
-    }
-
     function openProductModal(product) {
         var isEdit = !!product;
         var initialCategoryId = isEdit ? product.category_id : (state.categories[0] ? state.categories[0].id : '');
@@ -276,12 +266,6 @@
                             '<option value="active"' + (!isEdit || product.status === 'active' ? ' selected' : '') + '>Aktif</option>' +
                             '<option value="inactive"' + (isEdit && product.status === 'inactive' ? ' selected' : '') + '>Nonaktif</option>' +
                         '</select>' +
-                    '</div>' +
-                    '<div class="form-field form-field-full">' +
-                        '<label for="menuSubcategory">Subkategori</label>' +
-                        '<input type="text" id="menuSubcategory" name="subcategory" list="menuSubcategoryList" maxlength="60" value="' + W.escapeHtml(isEdit ? (product.subcategory || '') : '') + '" placeholder="Contoh: Nasi Goreng">' +
-                        '<datalist id="menuSubcategoryList"></datalist>' +
-                        '<div class="field-hint">Kosongkan untuk memakai nama kategori sebagai subkategori.</div>' +
                     '</div>' +
                     '<div class="form-field">' +
                         '<label for="menuPrice">Harga (Rp)</label>' +
@@ -307,14 +291,6 @@
             onMount: function (card) {
                 var form = card.querySelector('#productForm');
                 var saveBtn = card.querySelector('#saveMenuBtn');
-                var categorySelect = card.querySelector('#menuCategory');
-                var subcategoryList = card.querySelector('#menuSubcategoryList');
-
-                function syncSubcategorySuggestions() {
-                    subcategoryList.innerHTML = subcategorySuggestions(categorySelect.value);
-                }
-                categorySelect.addEventListener('change', syncSubcategorySuggestions);
-                syncSubcategorySuggestions();
 
                 saveBtn.addEventListener('click', function () {
                     if (!form.reportValidity()) return;
@@ -327,7 +303,6 @@
                     formData.append('id', isEdit ? product.id : '0');
                     formData.append('name', name);
                     formData.append('category_id', card.querySelector('#menuCategory').value);
-                    formData.append('subcategory', card.querySelector('#menuSubcategory').value.trim());
                     formData.append('price', card.querySelector('#menuPrice').value);
                     formData.append('stock', card.querySelector('#menuStock').value);
                     formData.append('status', card.querySelector('#menuStatus').value);
