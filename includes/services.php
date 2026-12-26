@@ -984,7 +984,8 @@ function remove_uploaded_file($path)
     if (strpos($path, 'uploads/') !== 0) {
         return;
     }
-    $full = BASE_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $path);
+    $relative = substr($path, strlen('uploads/'));
+    $full = UPLOAD_PATH . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
     if (is_file($full)) {
         @unlink($full);
     }
