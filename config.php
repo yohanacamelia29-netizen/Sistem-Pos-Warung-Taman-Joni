@@ -58,7 +58,13 @@ if ($isVercelRuntime) {
     }
 }
 
-if (session_status() === PHP_SESSION_NONE) {
+if ($isVercelRuntime) {
+    // Vercel menjalankan banyak instance function; sesi PHP berbasis file di
+    // /tmp tidak terbaca lintas instance. Gunakan sesi cookie bertanda tangan.
+    require_once __DIR__ . '/includes/stateless_session.php';
+    define('WTJ_STATELESS_SESSION', true);
+    wtj_stateless_session_boot();
+} elseif (session_status() === PHP_SESSION_NONE) {
     session_name('warung_taman_joni_session');
     session_start();
 }

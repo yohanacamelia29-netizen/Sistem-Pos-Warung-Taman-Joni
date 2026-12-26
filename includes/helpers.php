@@ -74,6 +74,9 @@ function current_user()
 function require_login()
 {
     if (!current_user()) {
+        if (defined('WTJ_API_REQUEST') && WTJ_API_REQUEST) {
+            json_error('Sesi login berakhir. Silakan login kembali.', 401);
+        }
         header('Location: login.php');
         exit;
     }
